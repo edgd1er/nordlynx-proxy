@@ -169,7 +169,14 @@ checkOuput() {
   fi
   #tinyproxylog check
   if [[ ${TINY_OUT} =~ file ]]; then
-    t=$(($(date +%s) - $(docker compose -f ${CPSE} exec ${SERVICE} date +%s -r ${TINYLOG})))
+    i=0
+    while true; do
+      t0=$(docker compose -f ${CPSE} exec ${SERVICE} date +%s -r ${TINYLOG})
+      [[ -z ${t0} ]] && sleep 10 || break
+      [[ ${i} -eq 5 ]] && break
+    done
+
+    t=$(($(date +%s) - t0))
     if [[ ${TINY_RES} == stdout ]] || [[ 10000 -lt ${t} ]]; then
       echo "ERROR, $TINYLOG not found when $TINY_OUT == file. Last access: ${t}, config found: ${TINY_RES}"
     else

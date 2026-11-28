@@ -25,7 +25,7 @@ if [[ -n $(which transmission-daemon) ]]; then
   TINYLOG=${LOGDIR}/tinyproxy.log
 else
   LOGDIR=/var/log
-  TINYLOG=${LOGDIR}/tinyproxy/tinproxy.log
+  TINYLOG=${LOGDIR}/tinyproxy/tinyproxy.log
 fi
 
 #Functions
@@ -120,7 +120,7 @@ sleep ${TSEC}
 status=$(getVpnProtectionStatus)
 currentIp=$(getCurrentWanIp)
 log "INFO: current WAN IP: $(getCurrentWanIp) / unprotected ip: ${UNP_IP}, status: ${status}"
-if [[ ${UNP_IP} == ${currentIp} ]]; then
+if [[ "${UNP_IP}" == "${currentIp}" ]]; then
   echo "Error, ${currentIp} is the same as host external ip (${UNP_IP}), exiting."
   exit 1
 fi
