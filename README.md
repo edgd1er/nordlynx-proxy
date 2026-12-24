@@ -63,6 +63,7 @@ This file can be exported then re-used to setup a plain WireGuard connection.
 * https://www.dnsleaktest.com
 * https://ipleak.net
 * https://browserleaks.com/webrtc
+* https://www.anonymflow.com/en/tools/dns-leak-test (lists each DNS resolver that answers, with its country and operator)
 
 **Please note that WebRTC will leak your real IP. You need to disable WebRTC  or install nordvpn's browser extension.**
 https://browserleaks.com/webrtc#howto-disable-webrtc
